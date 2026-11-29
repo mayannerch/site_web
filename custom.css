@@ -51,6 +51,7 @@
 /* Base */
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -59,6 +60,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 /* Seleção de Texto Estilizada */
@@ -260,7 +262,7 @@ body {
   box-shadow: 0 20px 35px -8px rgba(197, 40, 61, 0.16);
 }
 
-/* Tag de Preço em Destaque Floral */
+/* Tag de Preço em Destaque */
 .price-badge-floral {
   background: linear-gradient(135deg, #FFF0F5 0%, #FDE8EF 100%);
   color: var(--color-rose-red);
@@ -273,6 +275,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* Abas de Categorias Interativas */
@@ -309,8 +313,9 @@ body {
 /* Linha da Tabela de Preços */
 .price-list-item {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   padding: 0.75rem 0;
   border-bottom: 1px dashed #F6D3DE;
   transition: background-color 0.2s ease;
@@ -389,17 +394,6 @@ body {
   animation: pulse-heart 2s infinite ease-in-out;
 }
 
-/* Fita / Faixa Animada (Marquee Floral) */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 25s linear infinite;
-}
-@keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 /* Botão Flutuante do WhatsApp */
 .floating-whatsapp-container {
   position: fixed;
@@ -425,6 +419,15 @@ body {
   gap: 6px;
   animation: float-badge 3s ease-in-out infinite;
   white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .floating-whatsapp-container {
+    bottom: 16px;
+    right: 16px;
+  }
+  .floating-tooltip {
+    display: none;
+  }
 }
 @keyframes float-badge {
   0%, 100% { transform: translateY(0); }
