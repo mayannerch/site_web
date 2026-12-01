@@ -166,45 +166,43 @@
   <!-- MAIN CONTENT -->
   <main class="flex-grow">
 
-    <!-- CABEÇALHO DA PÁGINA (TEMA FLORAL COM ROSAS) -->
-    <section class="pt-12 pb-12 md:pt-16 md:pb-16 border-b border-[#F6D3DE] bg-gradient-to-b from-white via-[#FFF0F5] to-[#FFF8FA] relative overflow-hidden">
-      
-      <!-- Detalhes florais sutis de fundo -->
-      <div class="absolute -top-12 -right-12 w-72 h-72 bg-[#FDE8EF] rounded-full blur-3xl pointer-events-none opacity-60"></div>
-      <div class="absolute -bottom-10 -left-10 w-72 h-72 bg-[#F9CAD8] rounded-full blur-3xl pointer-events-none opacity-40"></div>
+    <!-- CABEÇALHO DA PÁGINA — DESTAQUE FULL-BLEED NOSSOS DOCES ARTESANAIS -->
+    <section class="doces-hero-banner w-full flex items-center justify-center relative overflow-hidden border-b border-[#F6D3DE]">
+      <!-- Overlay suave em porcelana rosada para leitura nítida preservando os doces ao redor -->
+      <div class="doces-hero-overlay absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 md:py-20 text-center relative z-10">
         
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#C5283D] bg-[#FDE8EF] border border-[#F9CAD8] mb-4 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#C5283D] bg-white/90 backdrop-blur-sm border border-[#F9CAD8] mb-4 shadow-sm">
           <span>🌹</span>
           <span>Cardápio Floral da Charlotte Doceria</span>
           <span>🌸</span>
         </div>
         
-        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#2E1B26] mb-4 leading-tight">
+        <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-[#2E1B26] mb-4 leading-tight drop-shadow-[0_2px_12px_rgba(255,248,250,0.9)]">
           Nossos <span class="italic text-[#C5283D] font-normal">Doces Artesanais</span>
         </h1>
         
-        <p class="text-base sm:text-lg text-[#786370] max-w-2xl mx-auto leading-relaxed">
+        <p class="text-base sm:text-lg text-[#2E1B26]/85 font-medium max-w-2xl mx-auto leading-relaxed drop-shadow-[0_1px_8px_rgba(255,248,250,0.95)]">
           Cada receita é feita com afeto, camadas generosas e rosas na inspiração. Escolha a sua categoria favorita e consulte todos os produtos e preços com facilidade.
         </p>
 
         <!-- SELETOR DE CATEGORIAS INTERATIVO (3 CATEGORIAS OFICIAIS + VER TODOS) -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mt-8">
           <button type="button" data-category="all" 
-                  class="category-tab-btn active px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-white text-[#786370] border border-[#F6D3DE] shadow-sm hover:scale-105">
+                  class="category-tab-btn active px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-white/95 backdrop-blur-sm text-[#786370] border border-[#F6D3DE] shadow-sm hover:scale-105">
             ✨ Todos os Doces
           </button>
           <button type="button" data-category="pote" 
-                  class="category-tab-btn px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-white text-[#786370] border border-[#F6D3DE] shadow-sm hover:scale-105">
+                  class="category-tab-btn px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-white/95 backdrop-blur-sm text-[#786370] border border-[#F6D3DE] shadow-sm hover:scale-105">
             🍯 Delícias no pote
           </button>
           <button type="button" data-category="fatias" 
-                  class="category-tab-btn px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-white text-[#786370] border border-[#F6D3DE] shadow-sm hover:scale-105">
+                  class="category-tab-btn px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-white/95 backdrop-blur-sm text-[#786370] border border-[#F6D3DE] shadow-sm hover:scale-105">
             🍰 Fatias de bolo
           </button>
           <button type="button" data-category="sobremesas" 
-                  class="category-tab-btn px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-white text-[#786370] border border-[#F6D3DE] shadow-sm hover:scale-105">
+                  class="category-tab-btn px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider bg-white/95 backdrop-blur-sm text-[#786370] border border-[#F6D3DE] shadow-sm hover:scale-105">
             🍮 Sobremesas diversas
           </button>
         </div>
