@@ -433,3 +433,46 @@ body {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
+
+/* =========================================
+   HERO SECTION — VÍDEO PARALLAX
+   ========================================= */
+
+.hero-parallax-section {
+  isolation: isolate;
+}
+
+.hero-parallax-media {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -18%;
+  height: 136%;
+  z-index: 0;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-parallax-vignette {
+  background: radial-gradient(
+    circle at center,
+    rgba(197, 40, 61, 0.08) 0%,
+    rgba(46, 27, 38, 0.48) 100%
+  );
+}
+
+#hero-parallax-content {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-stagger,
+  .hero-parallax-media,
+  #hero-parallax-content {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

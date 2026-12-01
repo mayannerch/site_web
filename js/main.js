@@ -174,4 +174,106 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // 5. Hero Section — Vídeo em Parallax na Tela Inicial (GSAP + ScrollTrigger)
+  const heroSection = document.getElementById('hero-parallax-section');
+  const heroMedia = document.getElementById('hero-parallax-media');
+  const heroVideo = document.getElementById('hero-parallax-video');
+  const heroFallback = document.getElementById('hero-parallax-fallback');
+  const heroContent = document.getElementById('hero-parallax-content');
+  const heroScrollIndicator = document.getElementById('hero-scroll-indicator');
+
+  if (heroSection && heroVideo) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const showFallbackImage = () => {
+      heroVideo.classList.add('hidden');
+      if (heroFallback) {
+        heroFallback.classList.remove('hidden');
+      }
+    };
+
+    heroVideo.addEventListener('error', showFallbackImage);
+    const videoSource = heroVideo.querySelector('source');
+    if (videoSource) {
+      videoSource.addEventListener('error', showFallbackImage);
+    }
+
+    if (prefersReducedMotion) {
+      heroVideo.pause();
+      return;
+    }
+
+    // Inicia reprodução automática silenciosa ao abrir o site
+    const playPromise = heroVideo.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Alguns navegadores exigem interação caso políticas restritivas estejam ativas
+      });
+    }
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Entrada suave dos textos na tela inicial
+      gsap.from('.hero-stagger', {
+        y: 24,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      // Efeito Parallax no vídeo de fundo ao rolar a página
+      if (heroMedia) {
+        gsap.fromTo(
+          heroMedia,
+          { yPercent: -8, scale: 1.06 },
+          {
+            yPercent: 14,
+            scale: 1.12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top 80px',
+              end: 'bottom top',
+              scrub: true,
+              invalidateOnRefresh: true
+            }
+          }
+        );
+      }
+
+      // Profundidade sutil no conteúdo de primeiro plano durante o scroll
+      if (heroContent) {
+        gsap.to(heroContent, {
+          y: -36,
+          opacity: 0.2,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top 80px',
+            end: 'bottom top',
+            scrub: true,
+            invalidateOnRefresh: true
+          }
+        });
+      }
+
+      if (heroScrollIndicator) {
+        gsap.to(heroScrollIndicator, {
+          opacity: 0,
+          y: 10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroSection,
+            start: 'top 80px',
+            end: '+=180',
+            scrub: true
+          }
+        });
+      }
+    }
+  }
 });

@@ -128,48 +128,71 @@
   <!-- MAIN CONTENT -->
   <main class="flex-grow">
 
-    <!-- HERO SECTION — IMAGEM DE FUNDO DA LOJA -->
-    <section class="relative min-h-[75vh] sm:min-h-[85vh] py-14 sm:py-20 flex items-center justify-center overflow-hidden">
-      <div class="absolute inset-0">
-        <img src="images/img/hero-loja.jpg" alt="Interior da Charlotte Doceria" class="w-full h-full object-cover object-center">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/60"></div>
+    <!-- HERO SECTION — VÍDEO PARALLAX NA TELA INICIAL -->
+    <section id="hero-parallax-section" class="hero-parallax-section relative min-h-[calc(100svh-5rem)] py-14 sm:py-20 flex items-center justify-center overflow-hidden bg-[#2E1B26]">
+      <!-- Camada de Vídeo com Parallax -->
+      <div id="hero-parallax-media" class="hero-parallax-media pointer-events-none" aria-hidden="true">
+        <video
+          id="hero-parallax-video"
+          class="w-full h-full object-cover object-center block"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          disablePictureInPicture
+          disableremoteplayback>
+          <source src="video/hero-bolo.mp4" type="video/mp4">
+        </video>
+        <!-- Fallback caso o vídeo falhe ao carregar -->
+        <img id="hero-parallax-fallback" src="images/img/hero-loja.jpg" alt="" class="hidden w-full h-full object-cover object-center">
       </div>
 
-      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-        
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
-          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 backdrop-blur-sm text-white border border-white/30">
+      <!-- Overlay Atmosférico (Paleta Cacau & Rosa) -->
+      <div class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#2E1B26]/65 via-[#2E1B26]/40 to-[#2E1B26]/75" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-0 z-[1] hero-parallax-vignette" aria-hidden="true"></div>
+
+      <!-- Conteúdo em Primeiro Plano -->
+      <div id="hero-parallax-content" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <div class="hero-stagger flex flex-wrap items-center justify-center gap-2.5 mb-6">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/15 backdrop-blur-md text-white border border-white/30 shadow-sm">
             <span>🧁</span>
             <span>Confeitaria Artesanal no Centro</span>
           </span>
           <div class="store-status-badge"></div>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.14] mb-5 sm:mb-6 drop-shadow-lg">
+        <h1 class="hero-stagger font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.12] mb-5 sm:mb-6 drop-shadow-lg">
           O momento mais <span class="italic font-normal text-[#F9CAD8]">doce e especial</span> do seu dia é aqui.
         </h1>
 
-        <p class="text-base sm:text-xl text-white/90 leading-relaxed font-normal mb-7 sm:mb-8 max-w-2xl mx-auto drop-shadow">
+        <p class="hero-stagger text-base sm:text-xl text-white/90 leading-relaxed font-normal mb-7 sm:mb-8 max-w-2xl mx-auto drop-shadow">
           Delícias no pote, fatias de bolo fofinhas e sobremesas artesanais preparadas com muito carinho para a sua tarde.
         </p>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-6">
-          <a href="https://wa.me/5583993804545" target="_blank" rel="noopener noreferrer" 
+        <div class="hero-stagger flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-6">
+          <a href="https://wa.me/5583993804545?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20na%20Charlotte%20Doceria." target="_blank" rel="noopener noreferrer"
              class="btn-whatsapp-chic inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full font-bold text-base shadow-lg">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.871.815 2.796.815 3.182 0 5.769-2.587 5.77-5.766-.001-3.181-2.588-5.766-5.77-5.766zm9.969 5.767c0 5.514-4.486 10-10 10-1.745 0-3.385-.45-4.821-1.24l-5.179 1.359 1.385-5.056c-.902-1.499-1.385-3.217-1.385-5.063 0-5.514 4.486-10 10-10 5.514 0 10 4.486 10 10z"/></svg>
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.871.815 2.796.815 3.182 0 5.769-2.587 5.77-5.766-.001-3.181-2.588-5.766-5.77-5.766zm9.969 5.767c0 5.514-4.486 10-10 10-1.745 0-3.385-.45-4.821-1.24l-5.179 1.359 1.385-5.056c-.902-1.499-1.385-3.217-1.385-5.063 0-5.514 4.486-10 10-10 5.514 0 10 4.486 10 10z"/></svg>
             <span>Falar no WhatsApp</span>
           </a>
-          <a href="produtos.html" 
-             class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-bold text-base bg-white/15 backdrop-blur-sm border-2 border-white/40 text-white hover:bg-white/25 transition-all">
+          <a href="produtos.html"
+             class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-bold text-base bg-white/15 backdrop-blur-md border-2 border-white/40 text-white hover:bg-white/25 transition-all">
             <span>Ver Cardápio de Doces</span>
-            <span>→</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
 
-        <div class="inline-flex items-center gap-2 text-xs sm:text-sm text-white/80 bg-black/20 backdrop-blur-sm py-2 px-4 rounded-full border border-white/20">
+        <div class="hero-stagger inline-flex items-center gap-2 text-xs sm:text-sm text-white/85 bg-black/25 backdrop-blur-md py-2 px-4 rounded-full border border-white/20">
           <span>🕒</span>
           <span class="font-medium">Atendimento de segunda a sábado, das 14h às 19h.</span>
         </div>
+      </div>
+
+      <!-- Indicador sutil de rolagem -->
+      <div id="hero-scroll-indicator" class="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-1.5 text-white/75">
+        <span class="text-[10px] uppercase tracking-[0.22em] font-semibold">Role para explorar</span>
+        <span class="w-px h-5 bg-gradient-to-b from-white/80 to-transparent animate-pulse"></span>
       </div>
     </section>
 
@@ -470,6 +493,9 @@
     </a>
   </div>
 
-  <script src="js/main.js"></script>
+  <!-- GSAP & ScrollTrigger (Hero Scroll-Driven) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
